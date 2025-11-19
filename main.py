@@ -34,6 +34,15 @@ class FLOGToolsExtension(Extension):
 
         return FLOGToolsExtension.createItem("Tools Key", base64_string, CopyToClipboardAction(base64_string))
 
+    def generate_key_ciot():
+        current_date = datetime.today().strftime('%Y-%m-%d')
+        key_ciot_string = f"CIOT{current_date}"
+    
+        base64_bytes = base64.b64encode(key_ciot_string.encode("ascii"))
+        base64_string = base64_bytes.decode("ascii")
+
+        return FLOGToolsExtension.createItem("Tools Key", base64_string, CopyToClipboardAction(base64_string))
+
     def option_jira_import_worklogs():
         data = {"command": "jira_import_worklogs"}
         return FLOGToolsExtension.createItem("Tools Jira Import Worklogs", "Jira Import Worklogs", ExtensionCustomAction(data, keep_app_open=True))
@@ -144,6 +153,11 @@ class FLOGToolsExtension(Extension):
             CopyToClipboardAction("flog key")))
 
         suggestions.append(FLOGToolsExtension.createItem(
+            "Sugestão: Tools Key CIOT",
+            "Comando para gerar key CIOT tools Financeiro",
+            CopyToClipboardAction("flog key ciot")))
+
+        suggestions.append(FLOGToolsExtension.createItem(
             "Sugestão: Jira import worklogs",
             "Comando para importar apontamentos de lista CSV para o Jira",
             CopyToClipboardAction("flog jira import worklogs")))
@@ -219,6 +233,8 @@ class KeywordQueryEventListener(EventListener):
 
         if query == "key":
             items.append(FLOGToolsExtension.generate_key())
+        elif query == "key ciot":
+            items.append(FLOGToolsExtension.generate_key_ciot())
         elif query == "jira import worklogs":
             items.append(FLOGToolsExtension.option_jira_import_worklogs())
         elif query == "front":
